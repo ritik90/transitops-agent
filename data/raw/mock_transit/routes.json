@@ -1,0 +1,38 @@
+{
+  "source": "mock_routes_data",
+  "routes": [
+    {
+      "id": "route_green_line",
+      "name": "Green Line",
+      "operator": "Luas",
+      "mode": "tram",
+      "stops": [
+        "stop_dundrum",
+        "stop_ranelagh",
+        "stop_st_stephens_green"
+      ]
+    },
+    {
+      "id": "route_46a",
+      "name": "46A",
+      "operator": "Dublin Bus",
+      "mode": "bus",
+      "stops": [
+        "stop_st_stephens_green",
+        "stop_trinity",
+        "stop_ucd"
+      ]
+    },
+    {
+      "id": "route_11",
+      "name": "11",
+      "operator": "Dublin Bus",
+      "mode": "bus",
+      "stops": [
+        "stop_ranelagh",
+        "stop_st_stephens_green",
+        "stop_trinity"
+      ]
+    }
+  ]
+}

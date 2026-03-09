@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    container_name: transitops_api
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+
+  ui:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.ui
+    container_name: transitops_ui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    environment:
+      - TRANSITOPS_API_URL=http://api:8000/chat

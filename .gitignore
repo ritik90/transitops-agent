@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Mac
+.DS_Store
+
+# Logs
+*.log
+
+# Database
+transit_agent.db
+storage/
+
+# Streamlit
+.streamlit/
+
+# Docker
+*.pid
+
+# Environment variables
+.env
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/

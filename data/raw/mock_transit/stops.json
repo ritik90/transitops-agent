@@ -1,0 +1,35 @@
+{
+  "source": "mock_stops_data",
+  "stops": [
+    {
+      "id": "stop_ranelagh",
+      "name": "Ranelagh",
+      "aliases": ["Ranelagh Road", "Ranelagh Luas"],
+      "modes": ["tram", "bus"]
+    },
+    {
+      "id": "stop_st_stephens_green",
+      "name": "St Stephen's Green",
+      "aliases": ["St Stephens Green", "Stephen's Green"],
+      "modes": ["tram", "bus"]
+    },
+    {
+      "id": "stop_trinity",
+      "name": "Trinity",
+      "aliases": ["Trinity College", "Trinity College Dublin", "TCD"],
+      "modes": ["bus", "walk"]
+    },
+    {
+      "id": "stop_ucd",
+      "name": "UCD",
+      "aliases": ["University College Dublin", "Belfield", "UCD Belfield"],
+      "modes": ["bus"]
+    },
+    {
+      "id": "stop_dundrum",
+      "name": "Dundrum",
+      "aliases": ["Dundrum Town Centre"],
+      "modes": ["tram", "bus"]
+    }
+  ]
+}

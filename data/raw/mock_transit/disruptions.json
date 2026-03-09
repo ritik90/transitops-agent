@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-03-07T12:00:00Z",
+  "source": "mock_transit_feed",
+  "alerts": [
+    {
+      "id": "alert_001",
+      "mode": "tram",
+      "route": "Green Line",
+      "operator": "Luas",
+      "severity": "moderate",
+      "title": "Minor delays on Green Line",
+      "message": "Minor delays due to signaling issue.",
+      "active": true
+    },
+    {
+      "id": "alert_002",
+      "mode": "bus",
+      "route": "46A",
+      "operator": "Dublin Bus",
+      "severity": "low",
+      "title": "Slight delays on Route 46A",
+      "message": "Slight delays due to city centre congestion.",
+      "active": true
+    },
+    {
+      "id": "alert_003",
+      "mode": "train",
+      "route": "DART Southbound",
+      "operator": "Irish Rail",
+      "severity": "high",
+      "title": "Major delay on DART Southbound",
+      "message": "Major delays due to track maintenance near Dun Laoghaire.",
+      "active": false
+    }
+  ]
+}
