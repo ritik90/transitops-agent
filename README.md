@@ -1,235 +1,198 @@
-TransitOps Agent
+# 🚌 TransitOps Agent
 
-An Agentic AI Transit Copilot built with LangGraph, FastAPI, and Local LLMs
+> An Agentic AI Transit Copilot built with LangGraph, FastAPI, and Local LLMs.
 
-TransitOps Agent is an agentic AI system that helps users plan transit journeys, check service disruptions, and remember travel preferences.
+TransitOps Agent is an agentic AI system that helps users plan transit journeys, check service disruptions, and remember travel preferences — all running **fully locally** with open-source models and Docker.
 
-Unlike a simple chatbot, this system uses an AI planning architecture that decides which tools to run to answer a user's question.
+---
 
-The system runs locally with open-source models and is fully containerized using Docker.
+## 🧠 What Makes It Agentic?
 
-What This Project Does
+Traditional chatbots simply respond with text. TransitOps Agent uses an **LLM planning architecture** that decides *which tools to run* in order to answer a question.
 
-This AI assistant can:
+```
+User Query
+    ↓
+Planner LLM        ← decides what to do
+    ↓
+Tool Executor      ← runs the right tools
+    ↓
+Tools: Trip Planner · Disruptions · Preferences
+    ↓
+Response Builder
+```
 
-• Plan routes between transit stops
-• Check live disruption information
-• Remember user travel preferences
-• Understand follow-up questions using semantic memory
-• Use multiple tools to answer complex questions
+**Example:**
 
-Example questions you can ask:
+> *"Are there delays on the Green Line and how do I get from Dundrum to Trinity?"*
 
+The planner creates a plan: `["get_live_disruptions", "plan_simple_trip"]` and executes both tools in parallel before building a unified response.
+
+---
+
+## ✨ Features
+
+- **Multi-tool AI Agent** — runs multiple tools in a single query (trip planning, disruptions, preferences)
+- **Semantic Memory** — remembers past questions using vector embeddings, enabling natural follow-up questions
+- **User Preference Memory** — stores preferences like "prefer buses" or "avoid transfers" and applies them to future recommendations
+- **Local-First AI** — powered by Ollama and open-source models; no API keys, no costs, fully private
+- **Fully Containerised** — one `docker compose` command to run everything
+
+---
+
+## 💬 Example Queries
+
+Try these in the chat UI:
+
+```
 How do I get from Dundrum to Trinity?
 Are there delays on the Green Line?
 I prefer buses and avoid transfers.
 What about tomorrow?
+```
 
-The agent automatically decides which tools to use to answer the question.
+The agent understands follow-ups — it recalls the earlier conversation context automatically.
 
-Why This Is an Agentic AI System
+---
 
-Traditional chatbots simply respond with text.
+## 🏗️ Architecture
 
-TransitOps Agent uses an Agent Architecture:
-User Query
-     ↓
-Planner LLM
-     ↓
-Tool Executor
-     ↓
-Tools (Trip Planning, Disruptions, Preferences)
-     ↓
-Response Builder
+```
+┌─────────────────┐
+│   Streamlit UI  │
+└────────┬────────┘
+         │
+         ▼
+  ┌──────────────┐
+  │   FastAPI    │
+  └──────┬───────┘
+         │
+         ▼
+  ┌──────────────┐
+  │  LangGraph   │
+  │  Agent Graph │
+  └──────┬───────┘
+         │
+ ┌───────┼───────┐
+ ▼       ▼       ▼
+Planner  Tools  Memory
+         │
+ ┌───────┼──────────┐
+ ▼       ▼          ▼
+Trip  Disruptions  Preferences
+```
 
-The planner decides what actions to take.
-Example:
+---
 
-User asks:
-Are there delays on the Green Line and how do I get from Dundrum to Trinity?
+## 🛠️ Tech Stack
 
-The planner creates a plan:
-["get_live_disruptions", "plan_simple_trip"]
+| Layer | Technology |
+|---|---|
+| Backend | Python, FastAPI, LangGraph |
+| AI / LLM | Ollama (local LLM), Sentence Transformers |
+| Memory | Semantic embeddings, SQLite |
+| Frontend | Streamlit |
+| Infrastructure | Docker, Docker Compose |
 
-Then the system executes both tools.
+---
 
-Key Features
-Multi-Tool AI Agent
+## 🚀 Getting Started
 
-The system can run multiple tools to answer a question.
+### Prerequisites
 
-Tools include:
+- [Docker](https://www.docker.com/) & Docker Compose
+- [Ollama](https://ollama.com/) installed locally (for local LLM)
 
-trip planning
+### 1. Clone the repository
 
-disruption checking
+```bash
+git clone https://github.com/ritik90/transitops-agent.git
+cd transitops-agent
+```
 
-preference management
+### 2. Set up environment variables
 
-Semantic Memory
+```bash
+cp .env.example .env
+# Edit .env with your configuration
+```
 
-The agent remembers past questions using vector embeddings.
+### Option A — Run with Docker (Recommended)
 
-Example:
-User: How do I get from Dundrum to Trinity?
-User: What about tomorrow?
+```bash
+docker compose -f docker/docker-compose.yml up --build
+```
 
-The system recalls the earlier conversation and understands the follow-up.
+Then open **[http://localhost:8501](http://localhost:8501)** in your browser.
 
-User Preference Memory
+### Option B — Run Locally
 
-The system stores preferences like:
+```bash
+# Start the API
+make run-api
 
-prefer buses
-avoid transfers
-prefer direct routes
+# In a separate terminal, start the UI
+streamlit run apps/ui/app.py
+```
 
-These preferences influence future route recommendations.
+---
 
-Local-First AI
+## 📁 Project Structure
 
-The project uses open-source models instead of paid APIs.
-
-This means:
-
-• no API costs
-• privacy friendly
-• runs fully locally
-
-System Architecture
-
-            ┌─────────────────┐
-            │   Streamlit UI  │
-            └────────┬────────┘
-                     │
-                     ▼
-             ┌──────────────┐
-             │   FastAPI    │
-             │     API      │
-             └──────┬───────┘
-                    │
-                    ▼
-            ┌───────────────┐
-            │ LangGraph     │
-            │ Agent Graph   │
-            └──────┬────────┘
-                   │
-      ┌────────────┼────────────┐
-      ▼            ▼            ▼
-Planner LLM   Tool Executor   Memory
-                   │
-     ┌─────────────┼─────────────┐
-     ▼             ▼             ▼
-Trip Planner   Disruption Tool   Preferences
-
-Tech Stack
-Backend
-
-Python
-
-FastAPI
-
-LangGraph
-
-SQLite
-
-AI
-
-Ollama (local LLM)
-
-Sentence Transformers
-
-Semantic embeddings
-
-Frontend
-
-Streamlit
-
-Infrastructure
-
-Docker
-
-Docker Compose
-
-Project Structure
-
-transitops-agent
-│
-├── apps
-│   ├── api
+```
+transitops-agent/
+├── apps/
+│   ├── api/
 │   │   ├── main.py
-│   │   └── routers
-│   │
-│   └── ui
+│   │   └── routers/
+│   └── ui/
 │       └── app.py
-│
-├── src
-│   ├── agents
-│   ├── graph
-│   ├── memory
-│   ├── services
-│   └── storage
-│
-├── docker
+├── src/
+│   ├── agents/
+│   ├── graph/
+│   ├── memory/
+│   ├── services/
+│   └── storage/
+├── data/
+│   └── raw/mock_transit/
+├── docker/
 │   ├── Dockerfile.api
 │   ├── Dockerfile.ui
 │   └── docker-compose.yml
-│
+├── .env.example
+├── Makefile
 ├── pyproject.toml
 └── README.md
+```
 
-Running the Project
-Option 1 — Run with Docker (Recommended)
+---
 
-Start the system:
-docker compose -f docker/docker-compose.yml up --build
+## 🔮 Roadmap
 
-Then open:
-http://localhost:8501
+- [ ] Real GTFS transit feed integration
+- [ ] Interactive transit map
+- [ ] Advanced route optimisation
+- [ ] Agent evaluation framework
+- [ ] Multi-agent collaboration
 
-This launches the Streamlit UI.
+---
 
-Option 2 — Run Locally
+## 🎓 Learning Goals
 
-Start the API:
-make run-api
+This project was built to explore:
 
-Start the UI:
-streamlit run apps/ui/app.py
+- Agentic AI system design
+- LLM planning architectures
+- Tool-based AI workflows
+- Semantic memory systems
+- Production-ready AI infrastructure with Docker
 
-Example Queries
+---
 
-Try these in the chat UI:
-How do I get from Dundrum to Trinity?
-I prefer buses and avoid transfers
-What about tomorrow?
-Are there delays on the Green Line?
+## 👤 Author
 
-Future Improvements
-
-Possible enhancements:
-
-• Real GTFS transit feeds
-• Interactive transit map
-• Advanced route optimization
-• Agent evaluation framework
-• Multi-agent collaboration
-
-Learning Goals of This Project
-
-This project was built to learn:
-
-• Agentic AI system design
-• LLM planning architectures
-• Tool-based AI workflows
-• semantic memory systems
-• production-ready AI infrastructure
-
-Author
-
-Ritik Saxena
-MSc Computer Science – Data Science
+**Ritik Saxena**
+MSc Computer Science — Data Science
 Trinity College Dublin
 
-If you found this project interesting
-Consider starring the repository.
+If you found this project interesting, consider ⭐ starring the repository!
